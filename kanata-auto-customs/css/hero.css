@@ -1,0 +1,194 @@
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Background blobs ── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.6;
+}
+
+.blob-1 {
+  width: 600px;
+  height: 600px;
+  background: #C97B2E;
+  top: -10%;
+  right: 20%;
+  animation: blobFloat 10s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: #2A1500;
+  bottom: -5%;
+  right: 5%;
+  animation: blobFloat 12s ease-in-out infinite alternate-reverse;
+  animation-delay: -4s;
+}
+
+@keyframes blobFloat {
+  0%   { transform: scale(1) translate(0, 0); }
+  50%  { transform: scale(1.1) translate(-20px, 20px); }
+  100% { transform: scale(0.95) translate(20px, -20px); }
+}
+
+/* ── Car image ── */
+.hero-car {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 100%;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+  mask-image: linear-gradient(to right, transparent 0%, black 30%);
+  pointer-events: none;
+}
+
+.hero-car img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Content ── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-left: 8%;
+  max-width: 600px;
+  padding-top: 70px;
+}
+
+.hero-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 12vw, 140px);
+  line-height: 0.9;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-accent {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-family: var(--font-sub);
+  font-size: 20px;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  border: 1px solid var(--border-hover);
+  color: var(--text-primary);
+  padding: 14px 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(201, 123, 46, 0.08);
+}
+
+.btn-solid {
+  background: var(--accent);
+  color: #080808;
+  padding: 14px 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.btn-solid:hover {
+  background: var(--accent-warm);
+}
+
+/* ── Side phone ── */
+.hero-phone {
+  position: absolute;
+  right: 3%;
+  bottom: 40%;
+  transform: rotate(90deg);
+  transform-origin: right center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  z-index: 2;
+  letter-spacing: 0.1em;
+}
+
+/* ── Bracket line ── */
+.hero-bracket {
+  position: absolute;
+  left: 8%;
+  bottom: 60px;
+  width: 80px;
+  height: 2px;
+  background: var(--accent);
+  z-index: 2;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero-car {
+    display: none;
+  }
+
+  .hero-content {
+    padding-left: 5%;
+    padding-right: 5%;
+    max-width: 100%;
+  }
+
+  .hero-headline {
+    font-size: clamp(56px, 14vw, 80px);
+  }
+
+  .hero-phone {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: clamp(48px, 14vw, 64px);
+  }
+}
